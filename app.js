@@ -63,15 +63,37 @@
   applySettings();
 
   // ── Clock ──
+  // function tick() {
+  //   const d = new Date();
+  //   const hh = String(d.getHours()).padStart(2, '0');
+  //   const mm = String(d.getMinutes()).padStart(2, '0');
+  //   const ss = String(d.getSeconds()).padStart(2, '0');
+  //   clock.textContent = `${hh}:${mm}:${ss}`;
+  // }
+  // tick();
+  // setInterval(tick, 1000);
   function tick() {
     const d = new Date();
     const hh = String(d.getHours()).padStart(2, '0');
     const mm = String(d.getMinutes()).padStart(2, '0');
-    const ss = String(d.getSeconds()).padStart(2, '0');
-    clock.textContent = `${hh}:${mm}:${ss}`;
+    clock.textContent = `${hh}:${mm}`;
   }
-  tick();
-  setInterval(tick, 1000);
+
+  function scheduleTick() {
+    tick();
+
+    const now = new Date();
+    const msUntilNextMinute =
+      (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 60 * 1000); // update every minute
+    }, msUntilNextMinute);
+  }
+
+  scheduleTick();
+  
 
   // ── Focus on load ──
   input.focus();

@@ -4,15 +4,10 @@
   "version": "1.0",
   "description": "Minimal new tab page with history & bookmark search",
   "chrome_url_overrides": {
-    "newtab": "index.html"
+    "newtab": "focus.html"
   },
-  "permissions": [
-    "history",
-    "bookmarks"
-  ],
-  "host_permissions": [
-    "https://clients1.google.com/"
-  ],
+  "permissions": ["history", "bookmarks"],
+  "host_permissions": ["https://clients1.google.com/"],
   "action": {
     "default_icon": {
       "16": "icon16.png",
